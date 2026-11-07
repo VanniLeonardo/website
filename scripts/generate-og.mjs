@@ -37,13 +37,7 @@ const inter = await toTtf(
   'inter-400.ttf',
 );
 
-// Mirrors byTumStart() in src/lib/dates.ts. Duplicated rather than imported
-// because this script runs as plain .mjs outside the Astro/TS pipeline; keep
-// the date in step with that module.
-const tumLine =
-  Date.now() >= new Date(2026, 9, 1).valueOf()
-    ? 'M.Sc. student, Technical University of Munich'
-    : 'Incoming M.Sc., Technical University of Munich';
+const tumLine = 'M.Sc. student, TUM · Computer Vision Researcher, BMW Group';
 
 // Warm paper --bg, name in Space Grotesk, subtitle, one thin rust rule.
 // SVG <text> does not wrap: at 34px the subtitle fits ~60 characters before

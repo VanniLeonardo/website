@@ -9,7 +9,6 @@ import { Content as Bio } from '../content/pages/bio.md';
 import { frontmatter as background } from '../content/pages/background.md';
 import { frontmatter as experience } from '../content/pages/experience.md';
 import ExperienceEntry from '../components/ExperienceEntry.astro';
-import { byTumStart } from '../lib/dates.ts';
 
 interface HeroLink {
   label: string;
@@ -37,9 +36,6 @@ const roles: ExperienceItem[] = (experience.entries ?? []).filter(
   (entry: ExperienceItem) => entry.featured,
 );
 
-// Wording that depends on whether the TUM programme has started.
-const status = byTumStart(hero.status, hero.statusFrom);
-
 const featured = (await getCollection('projects', ({ data }) => data.featured && !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
@@ -51,18 +47,12 @@ const news = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 4);
 
-// Bocconi is a completed degree (alumniOf); TUM is where he studies from
-// October 2026 — represented as affiliation only once the programme starts,
-// so the markup never implies a degree he does not yet hold.
 const personJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Leonardo Vanni',
   url: 'https://leonardovanni.com',
-  jobTitle: byTumStart(
-    'Incoming M.Sc. student, Technical University of Munich',
-    'M.Sc. student, Technical University of Munich',
-  ),
+  jobTitle: 'Computer Vision Researcher',
   description:
     'Computer vision researcher working on geometry-grounded 3D and 4D reconstruction and uncertainty estimation.',
   sameAs: [
@@ -76,13 +66,12 @@ const personJsonLd = JSON.stringify({
     name: 'Bocconi University',
     url: 'https://www.unibocconi.it',
   },
-  ...(byTumStart(false, true) && {
-    affiliation: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Technical University of Munich',
-      url: 'https://www.tum.de/en/',
-    },
-  }),
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Technical University of Munich',
+    url: 'https://www.tum.de/en/',
+  },
+  worksFor: { '@type': 'Organization', name: 'BMW Group' },
   email: 'mailto:info@leonardovanni.com',
 });
 ---
@@ -99,7 +88,7 @@ const personJsonLd = JSON.stringify({
       <h1 class="font-heading text-[2rem] font-semibold tracking-tight sm:text-4xl">
         {hero.name}
       </h1>
-      <p class="kicker mt-3">{status}</p>
+      <p class="kicker mt-3">{hero.status}</p>
 
       <p
         class="mt-7 max-w-[24ch] font-heading text-[1.6rem] leading-[1.25] font-medium text-balance sm:text-[1.9rem]"
@@ -134,7 +123,6 @@ const personJsonLd = JSON.stringify({
         }
       </ul>
 
-      {hero.seeking && <p class="mt-5 text-sm text-muted">{hero.seeking}</p>}
     </div>
     <div class="order-2 mx-auto mt-2 w-44 sm:w-52 md:order-2 md:mx-0 md:w-full">
       <PhotoPlaceholder />

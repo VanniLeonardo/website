@@ -1,21 +1,24 @@
 ---
 title: "Experience"
-description: "Experience of Leonardo Vanni. Open-source contributions to Kornia, medical 3D vision, real-time perception for a prosthetic arm, and machine learning engineering at Accenture."
+description: "Experience of Leonardo Vanni. Computer vision research at BMW Group, open-source contributions to Kornia, medical 3D vision, real-time perception for a prosthetic arm, and machine learning engineering at Accenture."
 # Roles, newest first. Every bullet must be supported by the current CV.
 # `featured` entries also appear, without bullets, on the homepage.
 entries:
+  - role: "Computer Vision Researcher (Working Student), End-to-End Autonomous Driving"
+    organization: "BMW Group"
+    period: "November 2026 – present"
+    featured: true
   - role: "Open-Source Contributor"
     organization: "Kornia"
     period: "June 2026 – present"
     featured: true
     bullets:
-      - "Added MAE, RMSE, and bad-pixel stereo disparity metrics, with tests and documentation."
-      - "Removed import-time TorchScript decorators across the geometry module, which improves import behaviour across the library."
+      - "Fixed geometric-convention bugs across the library: pixel normalization in 2D image warps, the sampling-grid axis order in 3D warps, and SOLD2 descriptor sampling relative to the reference implementation."
+      - "Made the five-point essential-matrix solver robust and differentiable, fixing a regression that broke about half of all minimal samples, crashes on degenerate inputs, and missing gradients for fewer than nine correspondences."
+      - "Added stereo evaluation metrics (MAE, RMSE, bad-pixel, KITTI D1), with tests and documentation."
     links:
-      - label: "Disparity metrics (PR #3743)"
-        url: "https://github.com/kornia/kornia/pull/3743"
-      - label: "TorchScript fix (PR #3757)"
-        url: "https://github.com/kornia/kornia/pull/3757"
+      - label: "Merged pull requests"
+        url: "https://github.com/kornia/kornia/pulls?q=is%3Apr+author%3AVanniLeonardo+is%3Amerged"
   - role: "Computer Vision Researcher"
     organization: "Vision Dental"
     period: "June 2025 – September 2025"
@@ -59,12 +62,12 @@ teaching:
   - role: "Head of Research"
     organization: "Bocconi AI and Neuroscience Association"
     period: "October 2023 – July 2026"
-    note: "Coordinated and mentored 60 student researchers, defining ML projects with faculty and external research partners."
+    note: "Coordinated and mentored 60 student researchers, defining ML projects with faculty and external research partners. The association was featured by Forbes Next Leaders (Forbes Italia) as a student-run AI research lab."
   - role: "Cofounder"
     organization: "Bocconi Association for Mathematical Sciences"
     period: "July 2025 – July 2026"
     note: "Established a faculty-mentored training program for the Imperial–Cambridge Mathematics Competition; placed 45th of 680 in round one and qualified for round two."
 ---
 
-Research and engineering roles across open source, medical imaging, robotics
-perception, and applied machine learning.
+Research and engineering roles across autonomous driving, open source,
+medical imaging, robotics perception, and applied machine learning.

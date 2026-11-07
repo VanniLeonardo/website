@@ -51,20 +51,14 @@ public media.
 
 ### Homepage copy
 
-- `src/content/pages/hero.md` — name, mono status line (two variants, see
-  below), the display `statement`, the `seeking` line (delete once a position
-  is secured), and the links with their `weight` for the call-to-action
+- `src/content/pages/hero.md` — name, mono status line, the display
+  `statement`, and the links with their `weight` for the call-to-action
   hierarchy.
 - `src/content/pages/bio.md` — the About paragraph.
 - `src/content/pages/background.md` — the education entries, used by the
   homepage and the CV page.
 - `src/content/pages/experience.md` — roles and the teaching block, used by
   `/experience/`, the homepage, and the CV page.
-
-Wording that depends on the TUM start date is resolved at build time by
-`src/lib/dates.ts`: a rebuild on or after 2026-10-01 switches "Incoming M.Sc."
-to the present tense, in the hero and in the JSON-LD. There is no comment to
-remember to action.
 
 ### Add a project
 
