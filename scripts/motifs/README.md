@@ -18,7 +18,7 @@ licence conditions on the derived artwork.
 
 | Motif | Subject | Source |
 | --- | --- | --- |
-| Current research | Round cake with a slice cut | built in `motif3d.cake_sector` |
+| TopoEgo | Round cake with a slice cut | built in `motif3d.cake_sector` |
 | Thesis | Car | Khronos `ToyCar`, **CC0** |
 | Prosthetic arm | Wine bottle | Poly Haven `wine_bottles_01`, **CC0** |
 

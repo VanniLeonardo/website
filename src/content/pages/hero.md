@@ -20,4 +20,6 @@ links:
 ---
 
 My work covers 3D and 4D reconstruction, egocentric vision, multiple-view
-geometry, Gaussian Splatting, and uncertainty estimation.
+geometry, Gaussian Splatting, and uncertainty estimation. Latest:
+[topology-aware 4D Gaussian Splatting for egocentric video](/research/#topoego),
+accepted at 3DV 2027.

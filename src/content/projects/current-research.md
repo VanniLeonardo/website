@@ -1,21 +1,20 @@
 ---
-title: "Dynamic 3D reconstruction and reliable geometric learning"
+# Stands in for a manuscript under double-blind review. Keep it general: no
+# title, method, venue, results, or collaborators until it is accepted.
+title: "Reliable geometric learning"
 shortTitle: "Current research"
-hook: "Reconstructing scenes that change, and measuring when the result can be trusted."
+hook: "Measuring when a 3D reconstruction can be trusted."
 oneLiner: >
-  Reconstructing dynamic and egocentric scenes as their structure changes, and
-  estimating when the result can be trusted.
+  Estimating when the geometry predicted by learned 3D models can be trusted.
 abstract: >
-  Reconstructing dynamic and egocentric scenes as their structure changes, and
-  estimating when the result can be trusted.
+  Estimating when the geometry predicted by learned 3D models can be trusted.
+  Details available on request.
 tags:
-  - 3D and 4D reconstruction
-  - egocentric vision
-  - multiple-view geometry
+  - 3D foundation models
   - uncertainty estimation
 role: "Computer Vision Researcher, Bocconi University."
 status: ongoing
 period: "Dec 2025 to present"
-featured: true
-order: 1
+featured: false
+order: 4
 ---

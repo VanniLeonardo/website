@@ -17,7 +17,10 @@ const projects = defineCollection({
       tags: z.array(z.string()),
       role: z.string(),
       collaborators: z.string().optional(),
-      status: z.enum(["ongoing", "completed", "public"]),
+      status: z.enum(["ongoing", "completed", "public", "accepted"]),
+      // Where an accepted paper appears (e.g. "3DV 2027"). When set, the row's
+      // kicker shows it in place of the period.
+      venue: z.string().optional(),
       period: z.string(),
       links: z
         .array(

@@ -66,8 +66,10 @@ Create `src/content/projects/<slug>.md` with frontmatter matching the schema
 in `src/content.config.ts`. Key fields: `title`, `shortTitle` (kicker label),
 `hook` (one sharp sentence — the homepage headline for the row), `oneLiner`
 (1–2 sentence contribution, shown on homepage rows), `abstract`, `role`,
-`collaborators?`, `status: ongoing | completed | public`, `period`, `links?`,
-`comingSoon?`, `featured`, `order`, `draft?`.
+`collaborators?`, `status: ongoing | completed | public | accepted`,
+`venue?` (an accepted paper's venue, e.g. `3DV 2027`, shown in the kicker in
+place of `period`), `period`, `links?`, `comingSoon?`, `featured`, `order`,
+`draft?`.
 
 The markdown **body** is the researcher-facing detail (problem / idea / why
 it matters) rendered on `/research/`; when a project has no body, the
@@ -78,7 +80,11 @@ entries.
 - A row shows its links row **or** the muted `comingSoon` line, never both.
 - Any link whose URL contains `[PLACEHOLDER` is kept in the file but skipped
   at render time.
-- New projects get the fallback `pointcloud` motif; add a dedicated one in
+- Manuscripts under double-blind review stay off the site, the CV PDF, and
+  the JSON-LD except as the general `current-research` entry: no title,
+  method, venue, results, or collaborators until acceptance. The repository
+  is public.
+- New projects get the fallback `covariance` motif; add a dedicated one in
   `src/components/Motif.astro` and map it in
   `src/components/ResearchRow.astro`.
 

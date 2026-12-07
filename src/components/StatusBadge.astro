@@ -1,6 +1,6 @@
 ---
 interface Props {
-  status: 'ongoing' | 'completed' | 'public';
+  status: 'ongoing' | 'completed' | 'public' | 'accepted';
 }
 
 const { status } = Astro.props;
@@ -9,6 +9,7 @@ const colors: Record<Props['status'], string> = {
   ongoing: 'text-accent',
   completed: 'text-muted',
   public: 'text-status-public',
+  accepted: 'text-status-public',
 };
 ---
 

@@ -12,9 +12,54 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 const rendered = await Promise.all(
   projects.map(async (project) => ({ project, Content: (await render(project)).Content })),
 );
+
+// Structured data for the published paper. Accepted papers only: never add a
+// manuscript that is still under review.
+const topoegoJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: 'Topology-Aware 4D Gaussian Splatting for Egocentric Videos',
+  name: 'Topology-Aware 4D Gaussian Splatting for Egocentric Videos',
+  url: 'https://topoego.github.io',
+  sameAs: ['https://arxiv.org/abs/2611.16012'],
+  identifier: { '@type': 'PropertyValue', propertyID: 'arXiv', value: '2611.16012' },
+  datePublished: '2026-11-11',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Leonardo Vanni',
+      url: 'https://leonardovanni.com',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Bocconi University' },
+    },
+    {
+      '@type': 'Person',
+      name: 'Stefano Gasperini',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Technical University of Munich' },
+    },
+    {
+      '@type': 'Person',
+      name: 'Federico Tombari',
+      affiliation: [
+        { '@type': 'CollegeOrUniversity', name: 'Technical University of Munich' },
+        { '@type': 'Organization', name: 'Google' },
+      ],
+    },
+    {
+      '@type': 'Person',
+      name: 'Chiara Plizzari',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Bocconi University' },
+    },
+  ],
+  publication: {
+    '@type': 'PublicationEvent',
+    name: 'International Conference on 3D Vision (3DV) 2027',
+  },
+  about: ['4D Gaussian Splatting', 'egocentric vision', 'dynamic scene reconstruction'],
+});
 ---
 
 <Base title="Research | Leonardo Vanni" description={frontmatter.description}>
+  <script type="application/ld+json" is:inline slot="head" set:html={topoegoJsonLd} />
   <h1 class="font-heading text-3xl font-semibold">{frontmatter.title}</h1>
   <div class="prose mt-6 text-muted">
     <ResearchIntro />

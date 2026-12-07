@@ -15,11 +15,12 @@ interface Props {
 }
 
 const { project, detailed = false } = Astro.props;
-const { title, shortTitle, hook, oneLiner, abstract, role, collaborators, status, period, links, comingSoon, figure } =
+const { title, shortTitle, hook, oneLiner, abstract, role, collaborators, status, venue, period, links, comingSoon, figure } =
   project.data;
 
 const motifKinds = {
-  'current-research': 'cut',
+  topoego: 'cut',
+  'current-research': 'covariance',
   thesis: 'covariance',
   'prosthetic-arm': 'grasp',
 } as const;
@@ -51,7 +52,7 @@ const hasBody = Boolean(project.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
       <span aria-hidden="true">·</span>
       <StatusBadge status={status} />
       <span aria-hidden="true">·</span>
-      <span>{period}</span>
+      <span>{venue ?? period}</span>
     </p>
 
     {
