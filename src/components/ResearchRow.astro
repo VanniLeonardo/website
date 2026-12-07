@@ -18,13 +18,14 @@ const { project, detailed = false } = Astro.props;
 const { title, shortTitle, hook, oneLiner, abstract, role, collaborators, status, venue, period, links, comingSoon, figure } =
   project.data;
 
+// A project without a motif keeps the empty column, so its text lines up
+// with the rows around it.
 const motifKinds = {
   topoego: 'cut',
-  'current-research': 'covariance',
   thesis: 'covariance',
   'prosthetic-arm': 'grasp',
 } as const;
-const kind = motifKinds[project.id as keyof typeof motifKinds] ?? 'covariance';
+const kind = motifKinds[project.id as keyof typeof motifKinds];
 
 // Links whose URL contains "[PLACEHOLDER" stay in the content file but are
 // never rendered.
@@ -43,7 +44,7 @@ const hasBody = Boolean(project.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
   {/* Purely decorative: hidden below sm so a phone leads with the title and
       the contribution, not an abstract diagram. */}
   <div class="hidden max-w-[11rem] text-text sm:block sm:pt-1">
-    <Motif kind={kind} />
+    {kind && <Motif kind={kind} />}
   </div>
 
   <div class="max-w-[62ch]">

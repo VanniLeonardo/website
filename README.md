@@ -84,7 +84,7 @@ entries.
   the JSON-LD except as the general `current-research` entry: no title,
   method, venue, results, or collaborators until acceptance. The repository
   is public.
-- New projects get the fallback `covariance` motif; add a dedicated one in
+- New projects get no motif (the column stays empty); add one in
   `src/components/Motif.astro` and map it in
   `src/components/ResearchRow.astro`.
 
