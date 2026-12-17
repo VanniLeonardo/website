@@ -31,8 +31,8 @@ The backbone and the mean-pose pathway stay frozen, so the point estimates of
 the base model are unchanged. On held-out CO3D sequences the predicted
 uncertainty ranks frames by their pose error and has the right scale on
 typical frames, though the errors are heavier-tailed than the Gaussian model
-assumes. Its structure matches the analytical covariance of bundle adjustment
-on example scenes. On dynamic EPIC-KITCHENS video the uncertainty is large
+assumes. On example scenes it is larger than the analytical covariance of bundle
+adjustment and often ranks the cameras in the same order. On dynamic EPIC-KITCHENS video the uncertainty is large
 across the whole reconstruction, correctly signalling that it is unreliable.
 
 This is the revised version released in September 2026. Implementation errors

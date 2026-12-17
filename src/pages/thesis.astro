@@ -86,8 +86,9 @@ const thesisJsonLd = JSON.stringify({
     />
     <figcaption class="mt-2 text-sm text-muted">
       Predicted 95% camera-centre ellipsoids (left) against the analytical covariance of bundle
-      adjustment for the same scene (right, drawn at ×75). The orientation and the relative sizes
-      agree; the magnitudes do not, which is why the comparison is structural.
+      adjustment for the same scene (right, drawn at ×75). The learned ellipsoids grow
+      with the distance from the first camera (black frustum). Bundle adjustment does not show
+      this pattern, and its covariance is far smaller.
     </figcaption>
   </figure>
 
